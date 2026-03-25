@@ -1,0 +1,279 @@
+.continent-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 30%, #0f3460 70%, #1a1a2e 100%);
+  position: relative;
+}
+
+.continent-page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 230px 80px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 300px 150px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 400px 200px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 500px 100px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 600px 250px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 700px 180px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 800px 300px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 900px 150px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 1000px 220px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 1100px 280px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 1200px 100px, rgba(255,255,255,0.9), transparent);
+  background-size: 1300px 400px;
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.continent-header {
+  padding: 2.5rem;
+  text-align: center;
+  background: rgba(26, 26, 46, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(147, 112, 219, 0.3);
+  position: relative;
+  z-index: 5;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  background: rgba(147, 112, 219, 0.2);
+  border: 1px solid rgba(147, 112, 219, 0.4);
+  border-radius: 2rem;
+  color: #e0c3fc;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 1.5rem;
+}
+
+.back-btn:hover {
+  background: rgba(147, 112, 219, 0.3);
+  border-color: rgba(147, 112, 219, 0.6);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(147, 112, 219, 0.3);
+}
+
+.continent-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2.5rem;
+  background: rgba(26, 26, 46, 0.6);
+  border: 1px solid rgba(147, 112, 219, 0.4);
+  border-radius: 3rem;
+  margin-bottom: 1rem;
+}
+
+.continent-title h1 {
+  font-size: 2.2rem;
+  color: #e0c3fc;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.continent-icon {
+  font-size: 2.5rem;
+}
+
+.continent-desc {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+}
+
+.continent-main {
+  padding: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.about-section, .guestbook-section {
+  margin-bottom: 3rem;
+}
+
+.about-card, .guestbook-card {
+  background: rgba(26, 26, 46, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(147, 112, 219, 0.3);
+  border-radius: 24px;
+  padding: 3rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.about-card h2, .guestbook-card h2 {
+  font-size: 1.8rem;
+  color: #e0c3fc;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.about-card p, .guestbook-card p {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 2;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.about-badges {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.badge {
+  padding: 0.6rem 1.2rem;
+  background: rgba(147, 112, 219, 0.2);
+  border: 1px solid rgba(147, 112, 219, 0.4);
+  border-radius: 2rem;
+  font-size: 0.95rem;
+  color: #e0c3fc;
+  letter-spacing: 0.05em;
+}
+
+.guestbook-placeholder {
+  text-align: center;
+  padding: 4rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.2rem;
+}
+
+.posts-section {
+  margin-bottom: 3rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.section-header h2 {
+  font-size: 1.6rem;
+  color: #e0c3fc;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.add-post-btn {
+  padding: 0.8rem 1.8rem;
+  background: rgba(147, 112, 219, 0.2);
+  border: 1px solid rgba(147, 112, 219, 0.4);
+  border-radius: 2rem;
+  color: #e0c3fc;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  letter-spacing: 0.05em;
+}
+
+.add-post-btn:hover {
+  background: rgba(147, 112, 219, 0.3);
+  border-color: rgba(147, 112, 219, 0.6);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(147, 112, 219, 0.3);
+}
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.2rem;
+}
+
+.error-state {
+  text-align: center;
+  padding: 5rem;
+}
+
+.error-state p {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 2rem;
+}
+
+.page-enter {
+  animation: pageEnter 0.6s ease-out;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .continent-title h1 {
+    font-size: 1.8rem;
+  }
+
+  .posts-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .continent-header {
+    padding: 2rem 1.5rem;
+  }
+
+  .continent-title {
+    padding: 0.8rem 2rem;
+  }
+
+  .continent-title h1 {
+    font-size: 1.5rem;
+  }
+
+  .continent-icon {
+    font-size: 2rem;
+  }
+
+  .continent-main {
+    padding: 2rem 1.5rem;
+  }
+
+  .about-card, .guestbook-card {
+    padding: 2rem;
+  }
+
+  .posts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,252 @@
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 100vh;
+}
+
+/* 左侧 - 魔法星球区域 */
+.home-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  position: relative;
+  background: radial-gradient(ellipse at center, rgba(147, 112, 219, 0.15) 0%, transparent 70%);
+}
+
+.planet-wrapper {
+  animation: float 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 60px rgba(147, 112, 219, 0.5));
+}
+
+.planet-info {
+  text-align: center;
+  margin-top: 3rem;
+  z-index: 10;
+}
+
+.planet-title {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 30px rgba(147, 112, 219, 0.5);
+}
+
+.planet-subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.2em;
+  font-weight: 400;
+}
+
+/* 右侧 - 深邃星空区域 */
+.home-right {
+  position: relative;
+  background: linear-gradient(135deg, rgba(15, 12, 41, 0.8) 0%, rgba(48, 43, 99, 0.6) 50%, rgba(15, 52, 96, 0.4) 100%);
+  backdrop-filter: blur(20px);
+  border-left: 1px solid rgba(147, 112, 219, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 魔法粒子 */
+.magic-particle {
+  position: absolute;
+  background: radial-gradient(circle, rgba(224, 195, 252, 0.9) 0%, rgba(142, 197, 252, 0.4) 50%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particleFloat 8s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(224, 195, 252, 0.5);
+}
+
+/* 魔法符文 */
+.rune {
+  position: absolute;
+  font-size: 4rem;
+  color: rgba(224, 195, 252, 0.3);
+  text-shadow: 0 0 20px rgba(224, 195, 252, 0.5);
+  pointer-events: none;
+  font-family: 'Cinzel', serif;
+}
+
+.rune-1 {
+  top: 10%;
+  left: 10%;
+  animation: rotateRune 20s linear infinite;
+}
+
+.rune-2 {
+  top: 20%;
+  right: 15%;
+  animation: rotateRune 25s linear infinite reverse;
+}
+
+.rune-3 {
+  bottom: 25%;
+  left: 15%;
+  animation: rotateRune 18s linear infinite;
+}
+
+.rune-4 {
+  bottom: 15%;
+  right: 20%;
+  animation: rotateRune 22s linear infinite reverse;
+}
+
+/* 大陆导航面板 */
+.continent-panel {
+  background: rgba(26, 26, 46, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(147, 112, 219, 0.3);
+  border-radius: 24px;
+  padding: 3rem;
+  max-width: 450px;
+  width: 90%;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  z-index: 10;
+}
+
+.panel-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: 0.15em;
+}
+
+.continent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.continent-btn {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.2rem 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(147, 112, 219, 0.2);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.continent-btn:hover {
+  background: rgba(147, 112, 219, 0.15);
+  border-color: rgba(147, 112, 219, 0.5);
+  transform: translateX(10px);
+  box-shadow: 0 10px 30px rgba(147, 112, 219, 0.2);
+}
+
+.continent-btn .continent-icon {
+  font-size: 2rem;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+.continent-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.continent-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e0c3fc;
+  letter-spacing: 0.1em;
+}
+
+.continent-desc {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* 页面过渡 */
+.page-enter {
+  animation: pageEnter 0.6s ease-out;
+}
+
+.page-exit {
+  animation: pageExit 0.5s ease-in forwards;
+}
+
+@keyframes pageExit {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .home-main {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .home-left {
+    padding: 2rem;
+    min-height: 50vh;
+  }
+
+  .home-right {
+    min-height: 50vh;
+    border-left: none;
+    border-top: 1px solid rgba(147, 112, 219, 0.2);
+  }
+
+  .planet-title {
+    font-size: 2rem;
+  }
+
+  .continent-panel {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .planet-title {
+    font-size: 1.6rem;
+    letter-spacing: 0.2em;
+  }
+
+  .planet-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .continent-panel {
+    padding: 1.5rem;
+    width: 95%;
+  }
+
+  .panel-title {
+    font-size: 1.4rem;
+  }
+
+  .continent-btn {
+    padding: 1rem;
+  }
+
+  .rune {
+    font-size: 2.5rem;
+  }
+}

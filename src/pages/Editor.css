@@ -1,0 +1,284 @@
+.editor-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 30%, #0f3460 70%, #1a1a2e 100%);
+  padding-bottom: 3rem;
+  position: relative;
+}
+
+.editor-page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 230px 80px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 300px 150px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 400px 200px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 500px 100px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 600px 250px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 700px 180px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 800px 300px, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 900px 150px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 1000px 220px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 1100px 280px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 1200px 100px, rgba(255,255,255,0.9), transparent);
+  background-size: 1300px 400px;
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.editor-header {
+  padding: 3rem;
+  background: rgba(26, 26, 46, 0.8);
+  backdrop-filter: blur(20px);
+  border-left: 5px solid;
+  border-bottom: 1px solid rgba(147, 112, 219, 0.3);
+  position: relative;
+  z-index: 2;
+}
+
+.editor-header h1 {
+  font-size: 2.2rem;
+  color: #e0c3fc;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.editor-hint {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.05em;
+}
+
+.editor-main {
+  padding: 3rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.editor-form {
+  background: rgba(26, 26, 46, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(147, 112, 219, 0.3);
+  border-radius: 24px;
+  padding: 3rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.form-group {
+  margin-bottom: 2rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+  color: #e0c3fc;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+}
+
+.title-input, .tags-input {
+  width: 100%;
+  padding: 1.2rem 1.5rem;
+  border: 1px solid rgba(147, 112, 219, 0.3);
+  border-radius: 1rem;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: 'Noto Serif SC', serif;
+}
+
+.title-input:focus, .tags-input:focus {
+  outline: none;
+  border-color: rgba(147, 112, 219, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 30px rgba(147, 112, 219, 0.2);
+}
+
+.title-input::placeholder, .tags-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.content-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.preview-toggle {
+  padding: 0.6rem 1.2rem;
+  background: rgba(147, 112, 219, 0.2);
+  border: 1px solid rgba(147, 112, 219, 0.4);
+  border-radius: 2rem;
+  font-size: 0.95rem;
+  color: #e0c3fc;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.preview-toggle:hover {
+  background: rgba(147, 112, 219, 0.3);
+  border-color: rgba(147, 112, 219, 0.6);
+  transform: translateY(-2px);
+}
+
+.content-textarea {
+  width: 100%;
+  min-height: 400px;
+  padding: 1.5rem;
+  border: 1px solid rgba(147, 112, 219, 0.3);
+  border-radius: 1rem;
+  font-size: 1.05rem;
+  font-family: 'Fira Code', monospace;
+  line-height: 1.9;
+  resize: vertical;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.content-textarea:focus {
+  outline: none;
+  border-color: rgba(147, 112, 219, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 30px rgba(147, 112, 219, 0.2);
+}
+
+.content-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.content-preview {
+  min-height: 400px;
+  padding: 1.5rem;
+  border: 1px solid rgba(147, 112, 219, 0.3);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  overflow-y: auto;
+}
+
+.preview-empty {
+  color: rgba(255, 255, 255, 0.4);
+  text-align: center;
+  padding: 4rem;
+  font-size: 1.2rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2.5rem;
+}
+
+.submit-btn {
+  padding: 1rem 3rem;
+  border: 1px solid rgba(147, 112, 219, 0.4);
+  border-radius: 3rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e0c3fc;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(147, 112, 219, 0.2);
+  letter-spacing: 0.1em;
+}
+
+.submit-btn:hover {
+  background: rgba(147, 112, 219, 0.35);
+  border-color: rgba(147, 112, 219, 0.6);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(147, 112, 219, 0.3);
+}
+
+.markdown-hint {
+  background: rgba(26, 26, 46, 0.6);
+  backdrop-filter: blur(20px);
+  padding: 2rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(147, 112, 219, 0.3);
+}
+
+.markdown-hint h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  color: #e0c3fc;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.markdown-hint ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.markdown-hint li {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.markdown-hint code {
+  background: rgba(147, 112, 219, 0.15);
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.5rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.85em;
+  color: #e0c3fc;
+  border: 1px solid rgba(147, 112, 219, 0.2);
+}
+
+.page-enter {
+  animation: pageEnter 0.6s ease-out;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .editor-header {
+    padding: 2rem;
+  }
+
+  .editor-header h1 {
+    font-size: 1.7rem;
+  }
+
+  .editor-main {
+    padding: 2rem;
+  }
+
+  .editor-form {
+    padding: 2rem;
+  }
+
+  .content-textarea {
+    min-height: 300px;
+  }
+}
